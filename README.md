@@ -1,8 +1,7 @@
 # Unified Communication for vLLM-HUST
 
-Owner-maintained migration carrier for the device-neutral communication
-runtime. The target is an independent library plus a narrow vLLM Host Provider,
-not an import-time scheduler plugin.
+This package provides device-neutral communication contracts and a provider
+for the vLLM host runtime.
 
 **Status: device-neutral contracts, registry, and decision policies are
 installable and tested. Host collective delegation and the Ascend HCCL adapter
@@ -13,12 +12,7 @@ provider carrier is now mountable for validation through the host seam;
 production qualification still requires model-serving, performance-regression,
 and CUDA/NCCL evidence.**
 
-The responsible maintainer is Ma Chuanhu (@machuanhu), advised by Xiong Wang
-(王雄). Shuhao Zhang provided integration assistance; that assistance does not
-transfer project ownership or the advising relationship. Source extraction
-preserves original authorship, license, tests, constraints, and evidence.
-
-See [MAINTAINERS.md](MAINTAINERS.md) and [PROVENANCE.md](PROVENANCE.md).
+Source migrations must preserve authorship, license notices, tests, constraints, and evidence.
 
 ## Extension framework
 
@@ -78,10 +72,6 @@ paths. Newer host/adapter combinations require their own compatibility check.
 The static Manifest 0.3 descriptor lives inside the Python distribution under
 `src/`. Installation alone changes no vLLM behavior.
 
-## Canonical MOD metadata
+## Evidence scope
 
-Repository identity, directly responsible maintainers, advisor status, default-off
-activation, rollback, scope, and evidence qualification are recorded in
-[`MOD_METADATA.json`](MOD_METADATA.json). `advisor_status: unknown` is not the
-same as confirmed `none`. Performance statements remain limited to the workloads
-and evidence labels recorded there; they are not general online claims.
+Performance results apply only to the tested workloads and configurations.
